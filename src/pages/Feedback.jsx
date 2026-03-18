@@ -67,7 +67,7 @@ const Feedback = () => {
 
               <div className="card-footer">
                 {item.attachments && item.attachments.length > 0 && (
-                  <a href={`http://localhost:5000${item.attachments[0].fileUrl}`} target="_blank" rel="noopener noreferrer" className="view-attachments-btn">
+                  <a href={`https://rairoyalscodebackend-production.up.railway.app${item.attachments[0].fileUrl}`} target="_blank" rel="noopener noreferrer" className="view-attachments-btn">
                     <ImageIcon size={16} />
                     <span>View Attachment</span>
                   </a>
