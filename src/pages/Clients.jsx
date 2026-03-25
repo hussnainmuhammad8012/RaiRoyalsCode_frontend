@@ -284,6 +284,29 @@ const Clients = () => {
         .action-icon-btn.unblock:hover { color: var(--success); }
         .action-icon-btn.block:hover { color: var(--danger); }
         .action-icon-btn.history:hover { color: var(--primary); }
+        
+        .modal-overlay {
+          position: fixed;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background: rgba(0, 0, 0, 0.7);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          z-index: 1000;
+          backdrop-filter: blur(8px);
+        }
+        .modal-content {
+          background: var(--bg-surface);
+          border: 1px solid var(--border);
+          padding: 2rem;
+          border-radius: 20px;
+          max-height: 80vh;
+          overflow-y: auto;
+          position: relative;
+        }
 
         .history-modal { width: 500px !important; }
         .history-list { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
