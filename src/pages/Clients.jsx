@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { Search, MoreVertical, Shield, ShieldOff, Calendar, Mail } from 'lucide-react'
+import { Search, MoreVertical, Shield, ShieldOff, Calendar, Mail, History, X } from 'lucide-react'
 import api from '../api'
 import ClientModal from '../components/ClientModal'
 
@@ -8,6 +8,8 @@ const Clients = () => {
   const [clients, setClients] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
+  const [showHistory, setShowHistory] = useState(false);
+  const [selectedClient, setSelectedClient] = useState(null);
 
   useEffect(() => {
     fetchClients();
@@ -115,6 +117,11 @@ const Clients = () => {
                           title={client.isRemoteBlocked ? 'Unblock' : 'Block'}>
                     {client.isRemoteBlocked ? <Shield size={18} /> : <ShieldOff size={18} />}
                   </button>
+                  <button className="action-icon-btn history" 
+                          onClick={() => { setSelectedClient(client); setShowHistory(true); }}
+                          title="View Update History">
+                    <History size={18} />
+                  </button>
                   <button className="action-icon-btn"><MoreVertical size={18} /></button>
                 </td>
               </tr>
@@ -122,6 +129,38 @@ const Clients = () => {
           </tbody>
         </table>
       </div>
+
+      {showHistory && selectedClient && (
+        <div className="modal-overlay">
+          <div className="modal-content history-modal glass animate-scale-in">
+            <div className="modal-header">
+              <h3>Update History: {selectedClient.storeName}</h3>
+              <button onClick={() => setShowHistory(false)}><X size={20} /></button>
+            </div>
+            
+            <div className="history-list">
+              {selectedClient.updateHistory && selectedClient.updateHistory.length > 0 ? (
+                selectedClient.updateHistory.slice().reverse().map((entry, idx) => (
+                  <div key={idx} className="history-item glass">
+                    <div className="history-meta">
+                      <span className="h-version">v{entry.version}</span>
+                      <span className="h-date">{new Date(entry.activatedAt).toLocaleString()}</span>
+                    </div>
+                    <div className="h-key">
+                      <code>Key: {entry.licenseKeyUsed}</code>
+                    </div>
+                  </div>
+                ))
+              ) : (
+                <div className="empty-history">
+                  <History size={48} />
+                  <p>No update history logged for this client yet.</p>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
 
       <style>{`
         .page-header {
@@ -244,6 +283,16 @@ const Clients = () => {
         }
         .action-icon-btn.unblock:hover { color: var(--success); }
         .action-icon-btn.block:hover { color: var(--danger); }
+        .action-icon-btn.history:hover { color: var(--primary); }
+
+        .history-modal { width: 500px !important; }
+        .history-list { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
+        .history-item { padding: 1rem; border-radius: 12px; display: flex; flex-direction: column; gap: 0.5rem; }
+        .history-meta { display: flex; justify-content: space-between; align-items: center; }
+        .h-version { font-weight: 700; color: var(--primary); font-family: monospace; }
+        .h-date { font-size: 0.8rem; color: var(--text-secondary); }
+        .h-key code { font-size: 0.8rem; opacity: 0.8; }
+        .empty-history { padding: 3rem; text-align: center; color: var(--text-secondary); display: flex; flex-direction: column; align-items: center; gap: 1rem; }
       `}</style>
     </div>
   )
