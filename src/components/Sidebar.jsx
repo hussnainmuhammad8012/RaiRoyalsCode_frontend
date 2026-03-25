@@ -1,6 +1,6 @@
 import React from 'react'
 import { NavLink } from 'react-router-dom'
-import { LayoutDashboard, Users, MessageSquare, ShieldCheck, LogOut } from 'lucide-react'
+import { LayoutDashboard, Users, MessageSquare, ShieldCheck, LogOut, HardDrive } from 'lucide-react'
 
 const Sidebar = ({ onLogout }) => {
   const handleLogout = () => {
@@ -19,6 +19,7 @@ const Sidebar = ({ onLogout }) => {
       <nav>
         <SidebarLink to="/" icon={<LayoutDashboard size={20} />} label="Dashboard" />
         <SidebarLink to="/clients" icon={<Users size={20} />} label="Clients" />
+        <SidebarLink to="/updates" icon={<HardDrive size={20} />} label="Updates" />
         <SidebarLink to="/feedback" icon={<MessageSquare size={20} />} label="Feedback" />
       </nav>
 

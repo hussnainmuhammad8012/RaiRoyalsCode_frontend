@@ -5,6 +5,7 @@ import Sidebar from './components/Sidebar'
 import Dashboard from './pages/Dashboard'
 import Clients from './pages/Clients'
 import Feedback from './pages/Feedback'
+import SoftwareUpdates from './pages/SoftwareUpdates'
 import Login from './pages/Login'
 
 function App() {
@@ -37,6 +38,7 @@ function App() {
               <Route path="/" element={<Dashboard />} />
               <Route path="/clients" element={<Clients />} />
               <Route path="/feedback" element={<Feedback />} />
+              <Route path="/updates" element={<SoftwareUpdates />} />
               <Route path="*" element={<Navigate to="/" />} />
             </Routes>
           </div>
